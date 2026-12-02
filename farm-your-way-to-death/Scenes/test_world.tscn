@@ -11,11 +11,17 @@
 [node name="TestWorld" type="Node2D" unique_id=1989148833]
 script = ExtResource("1_0fcji")
 
+[node name="PlayerCharacter" parent="." unique_id=243492102 instance=ExtResource("1_2cok2")]
+unique_name_in_owner = true
+z_index = 2
+position = Vector2(0, 400)
+speed = 60
+
 [node name="Tutorial" type="RichTextLabel" parent="." unique_id=1715637112]
 offset_left = -553.0
-offset_top = -100.0
+offset_top = 118.0
 offset_right = 553.0
-offset_bottom = 100.0
+offset_bottom = 318.0
 theme_override_fonts/normal_font = ExtResource("5_iwv7r")
 theme_override_fonts/bold_font = ExtResource("5_iwv7r")
 theme_override_font_sizes/normal_font_size = 70
@@ -29,21 +35,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_kt01x")
 
+[node name="Castle" parent="." unique_id=228580079 instance=ExtResource("4_p7j4p")]
+
 [node name="SpawnTime" type="Timer" parent="." unique_id=1868145325]
 wait_time = 0.5
 autostart = true
 
-[node name="Castle" parent="SpawnTime" unique_id=228580079 instance=ExtResource("4_p7j4p")]
-
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=92606568]
 
 [node name="MainUI" parent="Canvas" unique_id=31336119 instance=ExtResource("2_h2yf4")]
-
-[node name="PlayerCharacter" parent="." unique_id=243492102 instance=ExtResource("1_2cok2")]
-unique_name_in_owner = true
-z_index = 2
-position = Vector2(0, 400)
-speed = 60
 
 [node name="GameCamera" type="Camera2D" parent="." unique_id=2069663582]
 unique_name_in_owner = true
