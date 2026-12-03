@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://1bs0eekf4lgg"]
+
+[ext_resource type="Script" uid="uid://ccvrpc3tfdhc5" path="res://Resources/Managers/Enemies/enemy_stats.gd" id="1_bccxj"]
+
+[resource]
+script = ExtResource("1_bccxj")
+health = 1000
+damage = 713
+knockback_resistance = 0.53
+metadata/_custom_type_script = "uid://ccvrpc3tfdhc5"

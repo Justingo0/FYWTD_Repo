@@ -10,7 +10,7 @@
 
 [node name="TestWorld" type="Node2D" unique_id=1989148833]
 script = ExtResource("1_0fcji")
-max_enemies = 5
+max_enemies = 10
 
 [node name="PlayerCharacter" parent="." unique_id=243492102 instance=ExtResource("1_2cok2")]
 unique_name_in_owner = true
