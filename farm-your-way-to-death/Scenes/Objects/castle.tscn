@@ -1,13 +1,97 @@
 [gd_scene format=3 uid="uid://bsikg63gwteex"]
 
+[ext_resource type="Script" uid="uid://d0r7o87hjbujc" path="res://Scripts/Objects/castle.gd" id="1_0vo2i"]
 [ext_resource type="Texture2D" uid="uid://chrur2oj3r5pa" path="res://Assets/Objects/castle/castle1.png" id="1_425fn"]
+[ext_resource type="FontFile" uid="uid://dn8m7n6ckfnhi" path="res://Assets/Square.ttf" id="2_e1nlo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ymueo"]
-size = Vector2(338, 444)
+size = Vector2(252, 320)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1nlo"]
+bg_color = Color(0.4, 0.4, 0.4, 1)
+skew = Vector2(0.3, 0)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 0.16470589)
+shadow_size = 1
+shadow_offset = Vector2(20, 20)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vo2i"]
+bg_color = Color(1, 0, 0, 1)
+skew = Vector2(0.3, 0)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 8
+border_width_bottom = 12
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 0.16470589)
+shadow_size = 1
+shadow_offset = Vector2(20, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p7o00"]
+font = ExtResource("2_e1nlo")
+font_size = 61
+outline_size = 44
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_yjaqm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Highlight:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ojed5"]
+resource_name = "damage"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Highlight:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Highlight:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gpmsh"]
+_data = {
+&"RESET": SubResource("Animation_yjaqm"),
+&"damage": SubResource("Animation_ojed5")
+}
 
 [node name="Castle" type="StaticBody2D" unique_id=228580079]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_0vo2i")
+max_health = 1000
 
 [node name="ColorRect2" type="Sprite2D" parent="." unique_id=704762175]
 self_modulate = Color(1, 1, 1, 0.21568628)
@@ -33,17 +117,66 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect" type="Sprite2D" parent="." unique_id=1862722445]
-z_as_relative = false
-y_sort_enabled = true
+[node name="Body" type="Sprite2D" parent="." unique_id=1862722445]
+clip_children = 2
 texture_filter = 1
 position = Vector2(0, -238)
 scale = Vector2(8, 8)
 texture = ExtResource("1_425fn")
 
+[node name="Highlight" type="ColorRect" parent="Body" unique_id=1957121384]
+visible = false
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.125
+offset_top = -29.5
+offset_right = -30.125
+offset_bottom = -29.5
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1992326955]
-position = Vector2(0, -238)
+position = Vector2(0, -169)
 shape = SubResource("RectangleShape2D_ymueo")
 one_way_collision = true
 one_way_collision_margin = 22.3
 one_way_collision_direction = Vector2(0, -1)
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1468179823]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -298.3012
+offset_top = -627.0
+offset_right = 298.30127
+offset_bottom = -496.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(6, -4)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 25
+theme_override_fonts/font = ExtResource("2_e1nlo")
+theme_override_font_sizes/font_size = 59
+theme_override_styles/background = SubResource("StyleBoxFlat_e1nlo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0vo2i")
+step = 1.0
+value = 85.0
+allow_lesser = true
+show_percentage = false
+
+[node name="Label" type="Label" parent="HealthBar" unique_id=1965402472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "2763/2763"
+label_settings = SubResource("LabelSettings_p7o00")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1264821647]
+libraries/ = SubResource("AnimationLibrary_gpmsh")

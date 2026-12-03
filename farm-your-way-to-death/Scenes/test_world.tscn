@@ -10,6 +10,7 @@
 
 [node name="TestWorld" type="Node2D" unique_id=1989148833]
 script = ExtResource("1_0fcji")
+max_enemies = 5
 
 [node name="PlayerCharacter" parent="." unique_id=243492102 instance=ExtResource("1_2cok2")]
 unique_name_in_owner = true
@@ -19,9 +20,9 @@ speed = 60
 
 [node name="Tutorial" type="RichTextLabel" parent="." unique_id=1715637112]
 offset_left = -553.0
-offset_top = 118.0
+offset_top = 201.0
 offset_right = 553.0
-offset_bottom = 318.0
+offset_bottom = 401.0
 theme_override_fonts/normal_font = ExtResource("5_iwv7r")
 theme_override_fonts/bold_font = ExtResource("5_iwv7r")
 theme_override_font_sizes/normal_font_size = 70
@@ -36,9 +37,10 @@ vertical_alignment = 1
 script = ExtResource("3_kt01x")
 
 [node name="Castle" parent="." unique_id=228580079 instance=ExtResource("4_p7j4p")]
+position = Vector2(0, 129)
 
 [node name="SpawnTime" type="Timer" parent="." unique_id=1868145325]
-wait_time = 0.5
+wait_time = 0.1
 autostart = true
 
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=92606568]

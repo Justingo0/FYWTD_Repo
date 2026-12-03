@@ -381,6 +381,8 @@ texture = ExtResource("7_3lccc")
 libraries/ = SubResource("AnimationLibrary_vw1bv")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1713624659]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2107217731]
 shape = SubResource("CircleShape2D_jxgj2")

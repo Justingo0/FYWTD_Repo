@@ -12,8 +12,8 @@ extends CharacterBody2D
 @export var attack_cooldown:float = 1
 @export var health:int = 10
 
-@export var nearest_player:CharacterBody2D
-var attacking:CharacterBody2D
+@export var nearest_attacker:CollisionObject2D
+var attacking:CollisionObject2D
 
 enum states {alive, attacking, stunned, dead}
 var state = states.alive
@@ -29,9 +29,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func movement(delta:float):
-	if not nearest_player: return
+	if not nearest_attacker: return
 	if state == states.alive:
-		var nearest_pos = nearest_player.global_position-Vector2(0,52)
+		var nearest_pos = nearest_attacker.global_position-Vector2(0,52)
 		if not attacking:
 			var target_speed = speed*100
 			velocity = global_position.direction_to(nearest_pos) * target_speed * delta
@@ -51,7 +51,7 @@ func movement(delta:float):
 		knockback = knockback.move_toward(Vector2.ZERO, 1400 * delta)
 		velocity = knockback
 	
-	if nearest_player.global_position.x > global_position.x:
+	if nearest_attacker.global_position.x > global_position.x:
 		sprite.flip_h = false
 		shadow_texture.flip_h = false
 	else:
@@ -71,7 +71,10 @@ func _on_cooldown_timeout() -> void:
 	anim_player.play("move")
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if nearest_player == body:
+	if nearest_attacker == body:
+		attacking = body
+	elif body.is_in_group("Player"):
+		nearest_attacker = body
 		attacking = body
 
 func _on_hitbox_body_exited(body: Node2D) -> void:

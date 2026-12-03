@@ -50,6 +50,7 @@ func special(player:CharacterBody2D):
 			camera.camera_shake(2,0.3)
 	
 	$DashParticles.emitting = true
+	$Pivot/DashParticles.emitting = true
 	
 	player.velocity = player.last_velocity * 1750
 	player.state = player.states.stunned

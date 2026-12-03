@@ -124,7 +124,8 @@ func movement(delta) -> void:
 	var target_velocity:Vector2 = input_axis * target_speed
 	velocity = Vector2(move_toward(velocity.x, target_velocity.x, target_accel * delta), move_toward(velocity.y, target_velocity.y, target_accel * delta))
 	
-	if abs(input_axis) > Vector2(0.6,0.6):
+	print(abs(input_axis.x), abs(input_axis.y))
+	if abs(input_axis.x) > 0.6 or abs(input_axis.y) > 0.6:
 		last_velocity = input_axis
 	
 	if velocity.x > 0:

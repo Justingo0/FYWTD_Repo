@@ -177,8 +177,6 @@ script = ExtResource("1_r1f42")
 speed = 40
 acceleration = 40
 
-[node name="AttackCooldown" type="Timer" parent="." unique_id=680173326]
-
 [node name="Hitbox" type="Area2D" parent="." unique_id=235172481 groups=["Hurtbox"]]
 visible = false
 
